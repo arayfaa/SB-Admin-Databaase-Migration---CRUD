@@ -2,17 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Tag extends Model
 {
-    use HasFactory;
+    protected $fillable = ['name', 'slug'];
 
-    protected $fillable = ['name'];
-
-    public function products()
+    // Relasi Many-to-Many ke model Article
+    public function articles()
     {
-        return $this->belongsToMany(Product::class);
+        return $this->belongsToMany(Article::class);
     }
 }

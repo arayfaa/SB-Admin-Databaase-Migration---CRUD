@@ -25,3 +25,6 @@ Route::get('/admin/dashboard', function () {
 Route::resource('/admin/users', UserController::class);
 Route::resource('/admin/categories', CategoryController::class);
 Route::resource('/admin/articles', ArticleController::class);
+Route::resource('/admin/tags', TagController::class);
+Route::get('/admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::post('/admin/profile', [ProfileController::class, 'update'])->name('profile.update');

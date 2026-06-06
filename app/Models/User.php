@@ -45,4 +45,15 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // Tambahkan di dalam class User di app/Models/User.php
+
+    public function profile()
+    {
+        return $this->hasOne(Profile::class);
+    }
+
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
 }
